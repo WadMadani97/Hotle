@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ملاحظة أمان: تم ضبط Content-Security-Policy أدناه كحد أدنى.
+     الترويسات التالية لا يمكن ضبطها عبر HTML وتحتاج إعدادها من
+     لوحة الاستضافة/السيرفر (أقوى وأكثر موثوقية من meta):
+     X-Content-Type-Options: nosniff,
+     X-Frame-Options: SAMEORIGIN, Strict-Transport-Security -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' https://wa.me; frame-ancestors 'self'; base-uri 'self'; object-src 'none'">
+<meta name="robots" content="index, follow">
+<meta name="copyright" content="© 2026 جميع الحقوق محفوظة">
+<title>شقق المصطفى الفندقية | ود مدني - جنوب برج العمال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#122A33;
+    --night:#0F2229;
+    --sand:#F3E9D6;
+    --sand-2:#EADFC7;
+    --brass:#C6952F;
+    --brass-light:#E3B65A;
+    --teal:#1E4A52;
+    --teal-light:#2E6B72;
+    --white:#FFFDF8;
+    --line: rgba(18,42,51,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Tajawal', sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Cairo', sans-serif;}
+  a{color:inherit;}
+  img{max-width:100%;}
+
+  /* ===== decorative geometric motif (used as texture, not decoration for its own sake) ===== */
+  .motif-strip{
+    height:14px;
+    width:100%;
+    background:
+      repeating-linear-gradient(135deg, var(--brass) 0 10px, var(--brass-light) 10px 20px);
+    opacity:.9;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(198,149,47,0.25), transparent 60%),
+      linear-gradient(180deg, var(--night) 0%, var(--teal) 100%);
+    color:var(--white);
+    padding:64px 24px 96px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E3B65A' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M60 0 L120 60 L60 120 L0 60 Z'/%3E%3Ccircle cx='60' cy='60' r='42'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 140px 140px;
+    opacity:.5;
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    max-width:960px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+    letter-spacing:.5px;
+    color:var(--brass-light);
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(227,182,90,0.35);
+    padding:8px 18px;
+    border-radius:999px;
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(30px, 5vw, 52px);
+    font-weight:900;
+    line-height:1.35;
+    margin-bottom:18px;
+  }
+  .hero h1 span.brand-highlight{color:var(--brass-light);}
+  .hero p.tag{
+    font-size:clamp(16px,2.2vw,20px);
+    color:rgba(255,253,248,0.85);
+    max-width:620px;
+    margin:0 auto 34px;
+  }
+  .hero-cta{
+    display:inline-flex;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 30px;
+    border-radius:10px;
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+    transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+  }
+  .btn-primary{
+    background: linear-gradient(180deg, var(--brass-light), var(--brass));
+    color:var(--night);
+    box-shadow:0 10px 26px rgba(198,149,47,0.35);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(198,149,47,0.45);}
+  .btn-ghost{
+    background:transparent;
+    border:1px solid rgba(255,253,248,0.35);
+    color:var(--white);
+  }
+  .btn-ghost:hover{background:rgba(255,253,248,0.08);}
+
+  .hero-address{
+    margin-top:54px;
+    display:flex;
+    justify-content:center;
+    gap:18px 34px;
+    flex-wrap:wrap;
+    font-size:14.5px;
+    color:rgba(255,253,248,0.82);
+  }
+  .hero-address-top{margin-bottom:28px;}
+
+  .hero-address span{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 14px;
+    border:1px solid rgba(227,182,90,0.18);
+    background:rgba(255,253,248,0.045);
+    border-radius:999px;
+  }
+
+  .call-buttons{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:22px;
+  }
+  .call-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(255,253,248,0.08);
+    border:1px solid rgba(227,182,90,0.35);
+    color:var(--white);
+    text-decoration:none;
+    padding:12px 22px;
+    border-radius:12px;
+    font-family:'Cairo';
+    font-weight:700;
+    font-size:15px;
+    transition:all .2s ease;
+  }
+  .call-btn:hover{
+    background:linear-gradient(180deg, var(--brass-light), var(--brass));
+    color:var(--night);
+    transform:translateY(-2px);
+  }
+  .call-icon{font-size:19px;}
+  .call-text{display:flex; flex-direction:column; line-height:1.3;}
+  .call-text small{font-size:11px; font-weight:500; opacity:.75;}
+
+  .mode-toggle{
+    display:inline-flex;
+    margin-top:32px;
+    background:rgba(255,253,248,0.08);
+    border:1px solid rgba(227,182,90,0.3);
+    border-radius:999px;
+    padding:5px;
+    gap:4px;
+  }
+  .mode-btn{
+    border:none;
+    background:transparent;
+    color:rgba(255,253,248,0.75);
+    font-family:'Cairo';
+    font-weight:700;
+    font-size:14.5px;
+    padding:11px 24px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .mode-btn.active{
+    background:linear-gradient(180deg, var(--brass-light), var(--brass));
+    color:var(--night);
+  }
+  .mode-btn:not(.active):hover{
+    background:rgba(255,253,248,0.08);
+    color:var(--white);
+  }
+
+  .lang-toggle{
+    position:absolute;
+    top:20px;
+    inset-inline-end:20px;
+    display:inline-flex;
+    background:rgba(255,253,248,0.08);
+    border:1px solid rgba(227,182,90,0.3);
+    border-radius:999px;
+    padding:4px;
+    gap:4px;
+    z-index:5;
+  }
+  .lang-btn{
+    border:none;
+    background:transparent;
+    color:rgba(255,253,248,0.75);
+    font-family:'Cairo';
+    font-weight:700;
+    font-size:12.5px;
+    padding:7px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .lang-btn.active{
+    background:linear-gradient(180deg, var(--brass-light), var(--brass));
+    color:var(--night);
+  }
+  .lang-btn:not(.active):hover{
+    background:rgba(255,253,248,0.08);
+    color:var(--white);
+  }
+  html[dir="ltr"] body{ font-family:'Tajawal', 'Segoe UI', sans-serif; }
+  html[dir="ltr"] .notes-box li{ padding-right:0; padding-left:18px; }
+  html[dir="ltr"] .notes-box li::before{ right:auto; left:0; }
+  html[dir="ltr"] .unit-card::after{ right:auto; left:0; transform:scaleX(-1); }
+  html[dir="ltr"] .unit-price-value{ text-align:right; }
+
+  /* ===== SECTIONS ===== */
+  section{padding:70px 22px;}
+  .section-inner{max-width:1080px; margin:0 auto;}
+  .section-head{text-align:center; margin-bottom:44px;}
+  .section-head .eyebrow-line{
+    font-size:13px; color:var(--teal-light); font-weight:700; letter-spacing:1px;
+  }
+  .section-head h2{
+    font-size:clamp(24px,3.6vw,34px);
+    font-weight:800;
+    margin-top:8px;
+    color:var(--night);
+  }
+  .section-head p{color:#5b6d6f; max-width:560px; margin:12px auto 0;}
+
+  /* ===== UNIT CARDS ===== */
+  .units{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:26px;
+  }
+  .unit-card{
+    background:var(--white);
+    border-radius:18px;
+    padding:30px 28px;
+    border:1px solid var(--line);
+    box-shadow:0 12px 30px rgba(18,42,51,0.06);
+    position:relative;
+    overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .unit-card:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(18,42,51,0.12);}
+  .unit-card::after{
+    content:"";
+    position:absolute; top:0; right:0; width:100px; height:100px;
+    background: radial-gradient(circle at top left, rgba(198,149,47,0.15), transparent 70%);
+  }
+  .gallery-hint{
+    text-align:center;
+    font-size:12px;
+    font-weight:700;
+    color:var(--brass);
+    background:rgba(198,149,47,0.1);
+    border-radius:18px 18px 0 0;
+    padding:8px 10px;
+    margin:-30px -28px 0;
+    letter-spacing:.2px;
+  }
+  .unit-gallery{
+    display:flex;
+    align-items:center;
+    background:var(--sand-2);
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    gap:0;
+    margin:0 -28px 20px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .unit-gallery::-webkit-scrollbar{display:none;}
+  .unit-gallery img{
+    flex:0 0 100%;
+    width:100%;
+    height:auto;
+    max-height:420px;
+    object-fit:contain;
+    scroll-snap-align:start;
+    display:block;
+    background:var(--sand-2);
+  }
+  .unit-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;}
+  .unit-name{font-family:'Cairo'; font-size:22px; font-weight:800; color:var(--night);}
+  .unit-price{
+    font-family:'Cairo'; font-weight:800; font-size:20px; color:var(--brass);
+    white-space:nowrap;
+  }
+  .unit-price small{font-size:12px; font-weight:500; color:#8a7a55;}
+  .unit-feats{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:16px;
+  }
+  .unit-feats li{
+    background:var(--sand-2);
+    border:1px solid var(--line);
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:13.5px;
+    color:var(--teal);
+  }
+
+  /* ===== BOOKING FORM (ticket style — the signature element) ===== */
+  .booking-wrap{
+    background:linear-gradient(180deg, var(--sand-2), var(--sand));
+  }
+  .ticket{
+    background:var(--white);
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(18,42,51,0.12);
+    display:grid;
+    grid-template-columns: 1fr;
+    overflow:hidden;
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .ticket-header{
+    background:linear-gradient(120deg, var(--teal), var(--night));
+    color:var(--white);
+    padding:26px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .ticket-header h3{font-family:'Cairo'; font-size:20px; font-weight:800;}
+  .ticket-header .ref{font-size:13px; color:var(--brass-light); font-family:'Cairo'; font-weight:700;}
+
+  .ticket-body{padding:34px 30px 10px; overflow-x:hidden;}
+  .form-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px 22px;
+  }
+  .field{display:flex; flex-direction:column; gap:8px; min-width:0;}
+  .field.full{grid-column:1 / -1;}
+  .field label{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--teal);
+    font-family:'Cairo';
+  }
+  .field input, .field select{
+    padding:13px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    font-family:'Tajawal';
+    font-size:15px;
+    background:var(--sand);
+    color:var(--ink);
+    outline:none;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .field input:focus, .field select:focus{
+    border-color:var(--brass);
+    background:var(--white);
+  }
+  .unit-select{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+  }
+  .unit-option{
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:14px;
+    cursor:default;
+    text-align:center;
+    transition:all .15s ease;
+    background:var(--sand);
+  }
+  .unit-option input{display:none;}
+  .unit-option .u-name{font-family:'Cairo'; font-weight:700; font-size:15px; color:var(--night);}
+  .unit-option .u-price{font-size:13px; color:var(--brass); margin-top:4px; font-weight:700;}
+  .unit-option.selected{
+    border-color:var(--brass);
+    background:rgba(198,149,47,0.08);
+    box-shadow:0 0 0 3px rgba(198,149,47,0.12);
+  }
+  .unit-qty-row, .unit-price-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:12px;
+  }
+  .unit-qty-row label, .unit-price-row label{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--teal);
+    font-family:'Cairo';
+  }
+  .unit-qty-row select, .unit-price-row input{
+    padding:8px 10px;
+    border-radius:8px;
+    border:1.5px solid var(--line);
+    font-family:'Tajawal';
+    font-size:14px;
+    background:var(--white);
+    color:var(--ink);
+  }
+  .unit-price-row input{
+    width:95px;
+    text-align:center;
+  }
+  .unit-price-value{
+    font-family:'Cairo';
+    font-weight:800;
+    font-size:15px;
+    color:var(--night);
+    text-align:left;
+  }
+  .money-words{
+    display:block;
+    font-family:'Tajawal', sans-serif;
+    font-weight:500;
+    font-size:12px;
+    line-height:1.5;
+    margin-top:3px;
+    opacity:.8;
+  }
+  .discount-toggle-btn{
+    margin-top:12px;
+    width:100%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:10px 12px;
+    border-radius:9px;
+    border:1.5px dashed var(--brass);
+    background:rgba(198,149,47,0.08);
+    color:var(--teal);
+    font-family:'Cairo';
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .discount-toggle-btn:hover{
+    background:rgba(198,149,47,0.18);
+  }
+  .discount-amount-row{
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:10px;
+  }
+  .discount-amount-row label{
+    font-size:12px;
+    font-weight:700;
+    color:var(--teal);
+    font-family:'Cairo';
+  }
+  .discount-amount-row input{
+    width:95px;
+    padding:8px 10px;
+    border-radius:8px;
+    border:1.5px solid var(--brass);
+    font-family:'Tajawal';
+    font-size:14px;
+    background:var(--white);
+    color:var(--ink);
+    text-align:center;
+  }
+
+  .field input[type="file"]{
+    padding:10px 14px;
+    cursor:pointer;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .account-box{
+    background:rgba(30,74,82,0.06);
+    border:1.5px dashed var(--teal-light);
+    border-radius:12px;
+    padding:16px 20px;
+  }
+  .account-box-title{
+    font-family:'Cairo';
+    font-weight:800;
+    font-size:14.5px;
+    color:var(--teal);
+    margin-bottom:10px;
+  }
+  .account-box-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    color:var(--ink);
+    padding:4px 0;
+  }
+  .account-box-row span{color:#6c7c7e;}
+  .account-box-row strong{font-family:'Cairo'; color:var(--night);}
+
+  .receipt-preview{
+    margin-top:10px;
+    display:none;
+  }
+  .receipt-preview img{
+    max-width:220px;
+    max-height:220px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    box-shadow:0 6px 16px rgba(18,42,51,0.1);
+  }
+
+  .perforation{
+    position:relative;
+    height:0;
+    border-top:2px dashed var(--line);
+    margin:30px 0 0;
+  }
+  .perforation::before, .perforation::after{
+    content:"";
+    position:absolute; top:-11px; width:22px; height:22px;
+    background:var(--sand);
+    border-radius:50%;
+  }
+  .perforation::before{right:-33px;}
+  .perforation::after{left:-33px;}
+
+  .summary{
+    padding:24px 30px 32px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .sum-item{
+    background:var(--sand);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 14px;
+    text-align:center;
+  }
+  .sum-item .label{font-size:12.5px; color:#6c7c7e; font-weight:700; margin-bottom:6px;}
+  .sum-item .value{font-family:'Cairo'; font-weight:800; font-size:16px; color:var(--night);}
+  .sum-item.total{
+    background:linear-gradient(180deg, var(--brass-light), var(--brass));
+    border:none;
+  }
+  .sum-item.total .label{color:rgba(15,34,41,0.7);}
+  .sum-item.total .value{color:var(--night); font-size:19px;}
+
+  .ticket-footer{
+    padding:0 30px 34px;
+  }
+  .submit-btn{
+    width:100%;
+    justify-content:center;
+    padding:18px;
+    font-size:17px;
+  }
+  .hint{
+    text-align:center;
+    font-size:13px;
+    color:#8b8b8b;
+    margin-top:12px;
+  }
+  .error-msg{
+    color:#b3401a;
+    font-size:13px;
+    font-weight:700;
+    margin-top:6px;
+    display:none;
+  }
+
+  .notes-box{
+    max-width:640px;
+    margin:26px auto 0;
+    background:rgba(198,149,47,0.08);
+    border:1.5px dashed var(--brass);
+    border-radius:14px;
+    padding:18px 24px;
+  }
+  .notes-title{
+    font-family:'Cairo';
+    font-weight:800;
+    font-size:15px;
+    color:var(--teal);
+    margin-bottom:10px;
+  }
+  .notes-box ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .notes-box li{
+    font-size:14px;
+    color:var(--ink);
+    position:relative;
+    padding-right:18px;
+  }
+  .notes-box li::before{
+    content:"—";
+    position:absolute;
+    right:0;
+    color:var(--brass);
+    font-weight:700;
+  }
+
+  footer{
+    background:var(--night);
+    color:rgba(255,253,248,0.65);
+    text-align:center;
+    padding:34px 20px;
+    font-size:13.5px;
+  }
+  footer strong{color:var(--brass-light); font-family:'Cairo';}
+
+  .dev-credit{
+    margin-top:26px;
+    padding-top:22px;
+    border-top:1px solid rgba(255,253,248,0.12);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  .dev-credit-brand{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:'Cairo';
+    font-weight:800;
+    font-size:15.5px;
+    background:linear-gradient(90deg, var(--brass-light), #f0c96e, var(--brass-light));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    letter-spacing:.3px;
+  }
+  .dev-credit-brand .badge-icon{
+    -webkit-text-fill-color:initial;
+    font-size:17px;
+  }
+  .dev-promo{
+    font-family:'Cairo';
+    font-weight:800;
+    font-size:18px;
+    line-height:1.8;
+    color:#ffd76a;
+  }
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .dev-promo{
+      background:linear-gradient(90deg,#ffd76a,#ff9f6b,#5eead4,#ffd76a);
+      background-size:200% auto;
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      animation:promoShine 5s linear infinite;
+    }
+  }
+  @keyframes promoShine{ to{ background-position:200% center; } }
+  @media (prefers-reduced-motion:reduce){ .dev-promo{animation:none;} }
+  .dev-credit-sub{
+    font-size:11.5px;
+    color:rgba(255,253,248,0.45);
+    margin-top:-6px;
+  }
+  .dev-credit-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .dev-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    text-decoration:none;
+    font-family:'Cairo';
+    font-weight:700;
+    font-size:12px;
+    padding:7px 15px;
+    border-radius:999px;
+    transition:all .2s ease;
+  }
+  .dev-btn-call{
+    background:rgba(198,149,47,0.12);
+    border:1px solid rgba(227,182,90,0.4);
+    color:var(--brass-light);
+  }
+  .dev-btn-call:hover{
+    background:linear-gradient(180deg, var(--brass-light), var(--brass));
+    color:var(--night);
+  }
+  .dev-btn-wa{
+    background:rgba(37,211,102,0.1);
+    border:1px solid rgba(37,211,102,0.4);
+    color:#3fe07a;
+  }
+  .dev-btn-wa:hover{
+    background:#25d366;
+    color:#0b2b16;
+  }
+
+  @media (max-width:640px){
+    .form-grid{grid-template-columns:1fr;}
+    .summary{grid-template-columns:1fr 1fr;}
+    .summary .sum-item.total{grid-column:1 / -1;}
+    .perforation::before{right:-11px;}
+    .perforation::after{left:-11px;}
+    .unit-select{grid-template-columns:1fr;}
+  }
+
+  /* ===== تابلت (768px فأكثر) ===== */
+  @media (min-width:768px){
+    .hero{padding:80px 40px 110px;}
+    .hero-inner{max-width:900px;}
+    .hero-address{font-size:15.5px;}
+    .call-btn{padding:14px 28px; font-size:16px;}
+    section{padding:84px 40px;}
+    .section-inner{max-width:1000px;}
+    .section-head{margin-bottom:52px;}
+    .units{grid-template-columns:repeat(2, 1fr); gap:32px;}
+    .unit-card{padding:34px 32px;}
+    .gallery-hint{margin:-34px -32px 0;}
+    .unit-gallery{margin:0 -32px 22px;}
+    .ticket{max-width:880px; margin:0 auto;}
+    .ticket-header{padding:28px 44px;}
+    .ticket-body{padding:40px 44px 10px;}
+    .form-grid{gap:24px 26px;}
+    .summary{padding:28px 44px 36px; gap:20px;}
+    .ticket-footer{padding:0 44px 42px;}
+    .perforation::before{right:-47px;}
+    .perforation::after{left:-47px;}
+    .notes-box{max-width:880px; padding:22px 30px;}
+    .notes-box li{font-size:15px;}
+    footer{padding:42px 40px;}
+  }
+
+  /* ===== لابتوب وشاشات كبيرة (1100px فأكثر) ===== */
+  @media (min-width:1100px){
+    .hero{padding:96px 48px 130px;}
+    .hero-inner{max-width:1040px;}
+    .hero h1{font-size:56px;}
+    .hero p.tag{font-size:21px; max-width:720px;}
+    section{padding:96px 48px;}
+    .section-inner{max-width:1180px;}
+    .section-head h2{font-size:38px;}
+    .units{gap:40px;}
+    .unit-card{padding:38px 36px;}
+    .gallery-hint{margin:-38px -36px 0;}
+    .unit-gallery{margin:0 -36px 24px;}
+    .unit-gallery img{max-height:460px;}
+    .unit-name{font-size:25px;}
+    .unit-price{font-size:23px;}
+    .ticket{max-width:1000px;}
+    .ticket-body{padding:44px 52px 10px;}
+    .ticket-header{padding:30px 52px;}
+    .summary{padding:30px 52px 40px;}
+    .ticket-footer{padding:0 52px 46px;}
+    .perforation::before{right:-55px;}
+    .perforation::after{left:-55px;}
+    .form-grid{grid-template-columns:repeat(3, 1fr);}
+    .notes-box{max-width:1000px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="lang-toggle" id="langToggle">
+    <button class="lang-btn active" id="langArBtn" type="button">العربية</button>
+    <button class="lang-btn" id="langEnBtn" type="button">English</button>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-address hero-address-top">
+      <span data-i18n="addr1">📍 ود مدني، جنوب برج العمال</span>
+      
+    </div>
+    <h1><span data-i18n="heroTitlePrefix">مرحباً بكم في </span><span class="brand-highlight" data-i18n="heroBrand">شقق المصطفى</span><span data-i18n="heroTitleSuffix"> الفندقية</span></h1>
+    <p class="tag" data-i18n="heroTag">راحتكم أولويتنا. شقق مفروشة بالكامل، خدمة سريعة، وحجز مباشر عبر واتساب دون تعقيد.</p>
+    <div class="call-buttons">
+      <a href="tel:+249912320379" class="call-btn">
+        <span class="call-icon">📞</span>
+        <span class="call-text"><small data-i18n="callZain">زين</small>0912320379</span>
+      </a>
+      <a href="tel:+249119133333" class="call-btn">
+        <span class="call-icon">📞</span>
+        <span class="call-text"><small data-i18n="callSudani">سوداني</small>0119133333</span>
+      </a>
+    </div>
+
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="modeBookingBtn" type="button" data-i18n="modeBooking">🛎 حجز جديد</button>
+      <button class="mode-btn" id="modeRenewBtn" type="button" data-i18n="modeRenew">🔁 تجديد إقامة</button>
+    </div>
+  </div>
+</div>
+<div class="motif-strip"></div>
+
+<section id="units">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow-line" data-i18n="unitsEyebrow">وحداتنا السكنية</div>
+      <h2 data-i18n="unitsTitle">اختر ما يناسب إقامتك</h2>
+      <p data-i18n="unitsDesc">شقتان مفروشتان بالكامل، جاهزتان لاستقبالكم بكل الخدمات الأساسية.</p>
+    </div>
+    <div class="units">
+      <div class="unit-card">
+        <div class="gallery-hint" data-i18n="galleryHint">↔️ حرّك الصور لليمين والشمال لعرض الصور</div>
+        <div class="unit-gallery">
+          <img loading="lazy" decoding="async" src="img/apt-1.jpg" alt="شقة صغيرة - شقق المصطفى">
+          <img loading="lazy" decoding="async" src="img/apt-2.jpg" alt="شقة صغيرة - شقق المصطفى">
+        
+          <img loading="lazy" decoding="async" src="img/apt-3.jpg" alt="شقة صغيرة - شقق المصطفى">
+        </div>
+        <div class="unit-top">
+          <div class="unit-name" data-i18n="unitSmallName">الشقة الصغيرة</div>
+          <div class="unit-price">200.000 <small data-i18n="perDayLabel">/ يوم</small></div>
+        </div>
+        <p style="color:#5b6d6f; font-size:14.5px;" data-i18n="unitSmallDesc">مناسبة للأفراد والأزواج، مساحة عملية ومريحة.</p>
+        <ul class="unit-feats">
+          <li data-i18n="featBedSmall">غرفة نوم (سريرين)</li><li data-i18n="featLounge">صالة</li><li data-i18n="featKitchen">مطبخ</li><li data-i18n="featBath">حمام</li><li data-i18n="featBalcony">بلكونة</li>
+        </ul>
+      </div>
+      <div class="unit-card">
+        <div class="gallery-hint" data-i18n="galleryHint">↔️ حرّك الصور لليمين والشمال لعرض الصور</div>
+        <div class="unit-gallery">
+          <img loading="lazy" decoding="async" src="img/apt-1.jpg" alt="شقة كبيرة - شقق المصطفى">
+          <img loading="lazy" decoding="async" src="img/apt-4.jpg" alt="شقة كبيرة - شقق المصطفى">
+          <img loading="lazy" decoding="async" src="img/apt-5.jpg" alt="شقة كبيرة - شقق المصطفى">
+          <img loading="lazy" decoding="async" src="img/apt-3.jpg" alt="شقة كبيرة - شقق المصطفى">
+          <img loading="lazy" decoding="async" src="img/apt-6.jpg" alt="شقة كبيرة - شقق المصطفى">
+        </div>
+        <div class="unit-top">
+          <div class="unit-name" data-i18n="unitLargeName">الشقة الكبيرة</div>
+          <div class="unit-price">300.000 <small data-i18n="perDayLabel">/ يوم</small></div>
+        </div>
+        <p style="color:#5b6d6f; font-size:14.5px;" data-i18n="unitLargeDesc">مناسبة للعائلات والمجموعات، مساحات أوسع وخصوصية أكبر.</p>
+        <ul class="unit-feats">
+          <li data-i18n="featBedLarge">تحتوي من 4 الي 6 سراير فقط</li><li data-i18n="featLounge">صالة</li><li data-i18n="featKitchen">مطبخ</li><li data-i18n="featBathLarge">حمام أو حمامين</li><li data-i18n="featBalconyLarge">3 بلكونات</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking-wrap" id="booking">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow-line" data-i18n="bookingEyebrow">نموذج الحجز</div>
+      <h2 data-i18n="bookingTitle">أكمل بياناتك لتأكيد الحجز</h2>
+      <p data-i18n="bookingDesc">يتم إرسال تفاصيل حجزك مباشرة عبر واتساب فور الضغط على زر التأكيد.</p>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-header">
+        <h3 data-i18n="bookingTicketTitle">🛎 بطاقة حجز — شقق المصطفى</h3>
+        <span class="ref" id="refNum">REF: —</span>
+      </div>
+
+      <div class="ticket-body">
+        <div class="form-grid">
+          <div class="field full">
+            <label data-i18n="labelGuestName">اسم النزيل / صاحب الحجز</label>
+            <input type="text" id="guestName" placeholder="مثال: محمد أحمد" data-i18n-placeholder="placeholderName" maxlength="80">
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelPhone">رقم الهاتف</label>
+            <input type="tel" id="guestPhone" placeholder="09XXXXXXXX" maxlength="20" inputmode="tel">
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelGuestType">نوع النزيل</label>
+            <select id="guestType">
+              <option value="family" selected data-i18n="optFamily">أسرة</option>
+              <option value="men" data-i18n="optMen">رجال</option>
+              <option value="women" data-i18n="optWomen">نساء</option>
+              <option value="individuals" data-i18n="optIndividuals">أفراد</option>
+              <option value="couple" data-i18n="optCouple">عرسان</option>
+              <option value="company" data-i18n="optCompany">شركة</option>
+              <option value="org" data-i18n="optOrg">منظمة</option>
+              <option value="govCivil" data-i18n="optGovCivil">قطاع حكومي / مدني</option>
+              <option value="govMilitary" data-i18n="optGovMilitary">قطاع حكومي / نظامي</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelGuestCount">عدد الأشخاص</label>
+            <select id="guestCount"></select>
+          </div>
+
+          <div class="field full">
+            <label data-i18n="labelUnitTypeMulti">الشقق المطلوبة (يمكن اختيار أكثر من شقة)</label>
+            <div class="unit-select">
+              <div class="unit-option" id="opt-small">
+                <div class="u-name" data-i18n="unitSmallName">الشقة الصغيرة</div>
+                <div class="u-price" data-i18n="unitSmallPriceLine">200.000 / يوم</div>
+                <div class="unit-qty-row">
+                  <label data-i18n="labelQty">عدد الشقق</label>
+                  <select id="smallQty"></select>
+                </div>
+                <div class="unit-price-row">
+                  <label data-i18n="labelPricePerNightShort">السعر لكل شقة/يوم</label>
+                  <div class="unit-price-value" id="smallPriceValue">200.000</div>
+                </div>
+                <button type="button" class="discount-toggle-btn" id="smallDiscountBtn" data-i18n="btnDiscountRequest">🏷️ مطالبة بتخفيض</button>
+                <div class="discount-amount-row" id="smallDiscountRow" style="display:none;">
+                  <label data-i18n="labelDiscountAmount">قيمة التخفيض لكل شقة/يوم</label>
+                  <input type="number" id="smallDiscountAmount" min="0" step="1000" value="0">
+                </div>
+              </div>
+              <div class="unit-option" id="opt-large">
+                <div class="u-name" data-i18n="unitLargeName">الشقة الكبيرة</div>
+                <div class="u-price" data-i18n="unitLargePriceLine">300.000 / يوم</div>
+                <div class="unit-qty-row">
+                  <label data-i18n="labelQty">عدد الشقق</label>
+                  <select id="largeQty"></select>
+                </div>
+                <div class="unit-price-row">
+                  <label data-i18n="labelPricePerNightShort">السعر لكل شقة/يوم</label>
+                  <div class="unit-price-value" id="largePriceValue">300.000</div>
+                </div>
+                <button type="button" class="discount-toggle-btn" id="largeDiscountBtn" data-i18n="btnDiscountRequest">🏷️ مطالبة بتخفيض</button>
+                <div class="discount-amount-row" id="largeDiscountRow" style="display:none;">
+                  <label data-i18n="labelDiscountAmount">قيمة التخفيض لكل شقة/يوم</label>
+                  <input type="number" id="largeDiscountAmount" min="0" step="1000" value="0">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelDateFrom">تاريخ الحجز (من يوم)</label>
+            <input type="date" id="dateFrom">
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelNumDays">عدد الأيام</label>
+            <input type="number" id="numDays" min="1" value="1">
+          </div>
+        </div>
+
+        <div class="error-msg" id="errorMsg" data-i18n="errorMsgBooking">الرجاء تعبئة جميع الحقول المطلوبة قبل تأكيد الحجز.</div>
+
+        <div class="perforation"></div>
+      </div>
+
+      <div class="summary">
+        <div class="sum-item">
+          <div class="label" data-i18n="labelCheckout">تاريخ المغادرة</div>
+          <div class="value" id="checkoutDate">—</div>
+        </div>
+        <div class="sum-item">
+          <div class="label" data-i18n="labelStayDuration">مدة الإقامة</div>
+          <div class="value" id="staySummary">1 يوم</div>
+        </div>
+        <div class="sum-item total">
+          <div class="label" data-i18n="labelTotalCost">التكلفة الإجمالية</div>
+          <div class="value" id="totalCost">200.000</div>
+        </div>
+      </div>
+
+      <div class="ticket-footer">
+        <button class="btn btn-primary submit-btn" id="confirmBtn" data-i18n="confirmBookingBtn">✅ تأكيد الحجز عبر واتساب</button>
+        <p class="hint" data-i18n="hintBooking">سيتم فتح واتساب تلقائياً برسالة تحتوي على جميع تفاصيل حجزك.</p>
+      </div>
+    </div>
+
+    <div class="notes-box">
+      <div class="notes-title" data-i18n="notesTitle">📌 ملاحظات هامة</div>
+      <ul>
+        <li data-i18n="noteCheckout">يبدأ الدخول بالشقة وينتهي الساعة 12 ظهراً (وقت المغادرة والدخول).</li>
+        <li data-i18n="noteGenerator">في حالة قطوعات الكهرباء العامة توجد منظومة طاقة شمسية داخل الشقة.</li>
+        <li data-i18n="noteDepositConfirm">بمجرد إرسال بياناتك سوف يتم مراجعتها والتواصل معك من قبل موظف الاستقبال لدفع عربون التأكيد.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="booking-wrap" id="renewal">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow-line" data-i18n="renewalEyebrow">للنزلاء الحاليين</div>
+      <h2 data-i18n="renewalTitle">تجديد الإقامة</h2>
+      <p data-i18n="renewalDesc">إذا كنت مقيماً حالياً وترغب بتمديد إقامتك، عبّئ البيانات التالية وأرفق إشعار التحويل.</p>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-header">
+        <h3 data-i18n="renewalTicketTitle">🔁 بطاقة تجديد إقامة</h3>
+        <span class="ref" id="refNumRenew">REF: —</span>
+      </div>
+
+      <div class="ticket-body">
+        <div class="form-grid">
+          <div class="field full">
+            <label data-i18n="labelGuestNameSimple">اسم النزيل</label>
+            <input type="text" id="renewGuestName" placeholder="مثال: محمد أحمد" data-i18n-placeholder="placeholderName" maxlength="80">
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelUnitNumber">رقم الشقة</label>
+            <input type="text" id="renewUnitNumber" placeholder="مثال: شقة 3" data-i18n-placeholder="placeholderUnitNumber" maxlength="30">
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelUnitType">نوع الشقة</label>
+            <select id="renewUnitType">
+              <option value="small" data-i18n="unitSmallName">الشقة الصغيرة</option>
+              <option value="large" data-i18n="unitLargeName">الشقة الكبيرة</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelRenewPricePerNight">سعر الليلة (قابل للتعديل)</label>
+            <input type="number" id="renewPricePerNight" min="0" step="1000">
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelRenewDate">تاريخ التجديد</label>
+            <input type="date" id="renewDate">
+          </div>
+
+          <div class="field">
+            <label data-i18n="labelRenewDays">عدد أيام التجديد</label>
+            <input type="number" id="renewDays" min="1" value="1">
+          </div>
+
+          <div class="field full">
+            <div class="account-box">
+              <div class="account-box-title" data-i18n="accountBoxTitle">🏦 حوّل المبلغ إلى الحساب التالي</div>
+              <div class="account-box-row"><span data-i18n="labelAccountNumber">رقم الحساب:</span><strong>2898987</strong></div>
+              <div class="account-box-row"><span data-i18n="labelAccountName">باسم:</span><strong data-i18n="accountHolderName">المصطفى للشقق الفندقية</strong></div>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label data-i18n="labelReceiptUpload">إشعار تحويل المبلغ (بنك الخرطوم) — اختياري</label>
+            <input type="file" id="renewReceipt" accept="image/*">
+            <div class="receipt-preview" id="receiptPreview"></div>
+          </div>
+        </div>
+
+        <div class="error-msg" id="errorMsgRenew" data-i18n="errorMsgRenewal">الرجاء تعبئة البيانات المطلوبة قبل تأكيد التجديد.</div>
+
+        <div class="perforation"></div>
+      </div>
+
+      <div class="summary">
+        <div class="sum-item">
+          <div class="label" data-i18n="labelUnitNumber">رقم الشقة</div>
+          <div class="value" id="renewUnitSummary">—</div>
+        </div>
+        <div class="sum-item">
+          <div class="label" data-i18n="labelRenewDuration">مدة التجديد</div>
+          <div class="value" id="renewDaysSummary">1 يوم</div>
+        </div>
+        <div class="sum-item total">
+          <div class="label" data-i18n="labelRenewCost">سعر التجديد</div>
+          <div class="value" id="renewCost">200.000</div>
+        </div>
+      </div>
+
+      <div class="ticket-footer">
+        <button class="btn btn-primary submit-btn" id="confirmRenewBtn" data-i18n="confirmRenewalBtn">✅ تأكيد التجديد عبر واتساب</button>
+        <p class="hint" data-i18n="hintRenewal">صورة إشعار التحويل اختيارية. إذا اخترتها وكان جهازك يدعم المشاركة المباشرة سيتم إرفاقها تلقائياً، وإلا يمكنك إرفاقها يدوياً داخل واتساب.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong data-i18n="footerBrand">شقق المصطفى الفندقية</strong> — <span data-i18n="addr1Plain">ود مدني، جنوب برج العمال</span><br>
+  <span data-i18n="footerContactLabel">للاستفسار المباشر:</span>
+  <a href="tel:+249912320379" style="color:var(--brass-light); text-decoration:none;">0912320379</a>
+  —
+  <a href="tel:+249119133333" style="color:var(--brass-light); text-decoration:none;">0119133333</a>
+
+  <div class="dev-credit">
+    <div class="dev-promo" data-i18n="devPromo">✨ إذا أعجبك الموقع وتريد مثله، تواصل معنا ✨</div>
+    <div class="dev-credit-sub" data-i18n="devSub">للتواصل بخصوص التصميم والتطوير</div>
+    <div class="dev-credit-actions">
+      <a href="tel:+249114679276" class="dev-btn dev-btn-call" data-i18n="devCallBtn">📞 اتصال</a>
+      <a href="https://wa.me/249114679276" target="_blank" rel="noopener noreferrer" class="dev-btn dev-btn-wa" data-i18n="devWaBtn">💬 واتساب</a>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,.15); font-size:13px;">
+    © 2026 جميع الحقوق محفوظة
+  </div>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
