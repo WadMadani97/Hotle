@@ -58,7 +58,7 @@
       radial-gradient(1200px 500px at 15% -10%, rgba(198,149,47,0.25), transparent 60%),
       linear-gradient(180deg, var(--night) 0%, var(--teal) 100%);
     color:var(--white);
-    padding:64px 24px 96px;
+    padding:52px 24px 60px;
     overflow:hidden;
   }
   .hero::before{
@@ -133,6 +133,57 @@
     color:var(--white);
   }
   .btn-ghost:hover{background:rgba(255,253,248,0.08);}
+
+  /* ===== شاشة الترحيب ===== */
+  .welcome-overlay{
+    position:fixed; inset:0; z-index:9999;
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+    background:rgba(15,34,41,0.55);
+    backdrop-filter:blur(3px);
+    animation: welcomeFadeIn .4s ease;
+  }
+  .welcome-overlay.hide{animation: welcomeFadeOut .4s ease forwards;}
+  @keyframes welcomeFadeIn{ from{opacity:0;} to{opacity:1;} }
+  @keyframes welcomeFadeOut{ to{opacity:0; visibility:hidden;} }
+  .welcome-card{
+    max-width:380px; width:100%;
+    text-align:center;
+    color:var(--white);
+    padding:30px 24px;
+    border-radius:18px;
+    background:
+      radial-gradient(500px 240px at 20% -10%, rgba(198,149,47,0.25), transparent 60%),
+      linear-gradient(180deg, var(--night) 0%, var(--teal) 100%);
+    border:1px solid rgba(255,253,248,0.12);
+    box-shadow:0 24px 60px rgba(0,0,0,0.45);
+    animation: welcomeCardPop .45s ease;
+  }
+  @keyframes welcomeCardPop{ from{transform:scale(.92); opacity:0;} to{transform:scale(1); opacity:1;} }
+  .welcome-icon{font-size:36px; margin-bottom:6px;}
+  .welcome-brand{
+    font-family:'Cairo', sans-serif;
+    font-weight:800;
+    font-size:21px;
+    color:var(--brass-light);
+    margin-bottom:8px;
+  }
+  .welcome-text{
+    font-family:'Tajawal', sans-serif;
+    font-size:14.5px;
+    line-height:1.8;
+    color:rgba(255,253,248,0.9);
+    margin-bottom:20px;
+  }
+  .welcome-btn{
+    width:100%;
+    justify-content:center;
+    padding:12px 24px;
+    font-size:14.5px;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .welcome-overlay, .welcome-overlay.hide, .welcome-card{animation:none;}
+  }
 
   .hero-address{
     margin-top:54px;
@@ -256,9 +307,9 @@
   html[dir="ltr"] .unit-price-value{ text-align:right; }
 
   /* ===== SECTIONS ===== */
-  section{padding:70px 22px;}
+  section{padding:52px 22px;}
   .section-inner{max-width:1080px; margin:0 auto;}
-  .section-head{text-align:center; margin-bottom:44px;}
+  .section-head{text-align:center; margin-bottom:30px;}
   .section-head .eyebrow-line{
     font-size:13px; color:var(--teal-light); font-weight:700; letter-spacing:1px;
   }
@@ -760,13 +811,13 @@
 
   /* ===== تابلت (768px فأكثر) ===== */
   @media (min-width:768px){
-    .hero{padding:80px 40px 110px;}
+    .hero{padding:64px 40px 72px;}
     .hero-inner{max-width:900px;}
     .hero-address{font-size:15.5px;}
     .call-btn{padding:14px 28px; font-size:16px;}
-    section{padding:84px 40px;}
+    section{padding:60px 40px;}
     .section-inner{max-width:1000px;}
-    .section-head{margin-bottom:52px;}
+    .section-head{margin-bottom:38px;}
     .units{grid-template-columns:repeat(2, 1fr); gap:32px;}
     .unit-card{padding:34px 32px;}
     .gallery-hint{margin:-34px -32px 0;}
@@ -786,11 +837,11 @@
 
   /* ===== لابتوب وشاشات كبيرة (1100px فأكثر) ===== */
   @media (min-width:1100px){
-    .hero{padding:96px 48px 130px;}
+    .hero{padding:76px 48px 84px;}
     .hero-inner{max-width:1040px;}
     .hero h1{font-size:56px;}
     .hero p.tag{font-size:21px; max-width:720px;}
-    section{padding:96px 48px;}
+    section{padding:68px 48px;}
     .section-inner{max-width:1180px;}
     .section-head h2{font-size:38px;}
     .units{gap:40px;}
@@ -813,6 +864,15 @@
 </style>
 </head>
 <body>
+
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-card">
+    <div class="welcome-icon">🏨</div>
+    <div class="welcome-brand" data-i18n="welcomeBrand">أهلاً بكم في شقق المصطفى الفندقية</div>
+    <div class="welcome-text" data-i18n="welcomeText">يسعدنا استقبالكم. تصفّحوا شققنا المفروشة بالكامل واحجزوا إقامتكم مباشرة عبر واتساب بكل سهولة.</div>
+    <button type="button" class="btn btn-primary welcome-btn" id="welcomeStartBtn" data-i18n="welcomeStartBtn">✨ ابدأ التصفح</button>
+  </div>
+</div>
 
 <div class="hero">
   <div class="lang-toggle" id="langToggle">
@@ -1139,7 +1199,7 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.obf.js"></script>
 
 </body>
 </html>
